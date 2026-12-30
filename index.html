@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มีจดหมายเล็กๆ ส่งถึงเธอนะ 💌</title>
+    
+    <!-- Google Fonts: Mali (น่ารัก อบอุ่น) และ Sarabun (อ่านง่าย) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Canvas Confetti for celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mali: ['Mali', 'cursive'],
+                        sarabun: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        peach: {
+                            50: '#FFF8F5',
+                            100: '#FFECE4',
+                            200: '#FFD6C9',
+                            300: '#FFB8A1',
+                            400: '#FF9475',
+                            500: '#F27457',
+                        },
+                        cream: '#FFFDF9',
+                        warmbrown: {
+                            500: '#8C6B5D',
+                            600: '#6E5044',
+                            700: '#523A30',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #FFFDF9 0%, #FFECE4 50%, #FFE4EC 100%);
+            min-height: 100vh;
+            color: #523A30;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Mali', cursive;
+        }
+
+        /* Floating Hearts Background Animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.😎 rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.55;
+            }
+            85% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.2) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* Envelope Animations */
+        .envelope-wrapper {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: translateY(-6px);
+        }
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        .envelope-letter {
+            transition: transform 0.7s ease-in-out 0.2s;
+        }
+        .envelope-open .envelope-letter {
+            transform: translateY(-60px);
+        }
+
+        /* Soft Fade In */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Evasive Button Transition */
+        #btn-think {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFD6C9;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-peach-200 selection:text-warmbrown-700">
+
+    <!-- Floating Hearts Background -->
+    <div id="hearts-bg" class="hearts-container"></div>
+
+    <!-- Top Right Customize Button -->
+    <button id="btn-open-edit" onclick="openEditModal()" class="fixed top-4 right-4 z-40 flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-peach-200 text-warmbrown-600 hover:text-peach-500 hover:border-peach-300 px-3.5 py-2 rounded-full shadow-sm text-sm font-medium transition-all hover:shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+        </svg>
+        <span class="hidden sm:inline">แก้ไขข้อความ</span>
+    </button>
+
+    <!-- 1. COVER SCREEN (ENVELOPE) -->
+    <section id="cover-screen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 py-12 text-center">
+        <div class="max-w-md w-full flex flex-col items-center">
+            <p class="font-mali text-peach-500 text-sm sm:text-base tracking-wide mb-3 animate-pulse">✨ มีความในใจอยากบอก ✨</p>
+            <h1 class="font-mali text-2xl sm:text-3xl font-bold text-warmbrown-700 mb-8 leading-relaxed">
+                มีจดหมายเล็กๆ<br>ส่งถึง <span id="cover-recipient" class="text-peach-500">เธอ</span> นะ...
+            </h1>
+
+            <!-- Cute Interactive SVG Envelope -->
+            <div id="envelope-box" onclick="openEnvelope()" class="envelope-wrapper cursor-pointer relative w-64 h-44 sm:w-72 sm:h-48 mb-10 select-none">
+                <!-- Back of envelope -->
+                <div class="absolute inset-0 bg-peach-200 rounded-2xl shadow-lg border border-peach-300/60"></div>
+                
+                <!-- Letter peeking out -->
+                <div class="envelope-letter absolute left-4 right-4 top-3 bottom-3 bg-white rounded-xl shadow-sm flex flex-col items-center justify-center p-4 border border-peach-100">
+                    <span class="text-3xl mb-1">💌</span>
+                    <span class="font-mali text-xs text-warmbrown-500">จากใจ...</span>
+                </div>
+
+                <!-- Left & Right & Bottom Envelope Fold -->
+                <svg viewBox="0 0 280 180" class="absolute inset-0 w-full h-full pointer-events-none rounded-2xl overflow-hidden">
+                    <polygon points="0,0 140,100 0,180" fill="#FFE4DA" />
+                    <polygon points="280,0 140,100 280,180" fill="#FFE4DA" />
+                    <polygon points="0,180 140,85 280,180" fill="#FFD6C9" />
+                </svg>
+
+                <!-- Top Flap -->
+                <div class="envelope-flap absolute top-0 left-0 w-full h-28 z-20">
+                    <svg viewBox="0 0 280 110" class="w-full h-full drop-shadow-sm">
+                        <polygon points="0,0 280,0 140,105" fill="#FFCCB9" />
+                    </svg>
+                    <!-- Wax Seal Heart -->
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-10 h-10 bg-peach-500 rounded-full shadow-md flex items-center justify-center text-white text-lg border-2 border-white">
+                        ❤
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="openEnvelope()" class="font-mali bg-peach-400 hover:bg-peach-500 active:scale-95 text-white font-semibold px-8 py-3.5 rounded-full shadow-lg shadow-peach-300/50 transition-all text-base sm:text-lg flex items-center gap-2">
+                <span>เปิดอ่านจดหมาย</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT (Hidden until envelope is opened) -->
+    <main id="main-content" class="hidden relative z-10 max-w-2xl mx-auto px-5 py-12 sm:py-16 space-y-10 sm:space-y-12">
+
+        <!-- 2. LOVE NOTE SECTION -->
+        <section class="fade-in-up bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-xl shadow-peach-200/40 border border-white">
+            <div class="flex items-center justify-between border-b border-peach-100 pb-4 mb-6">
+                <div class="font-mali text-lg sm:text-xl font-bold text-warmbrown-700">
+                    ถึง... <span id="display-recipient" class="text-peach-500">เธอ</span>
+                </div>
+                <span class="text-2xl">🌷</span>
+            </div>
+
+            <div class="space-y-4 text-warmbrown-600 text-base sm:text-lg leading-loose font-normal whitespace-pre-line" id="display-note">ช่วงเวลาที่ผ่านมาทำให้เราได้ทบทวนอะไรหลายๆ อย่าง และสิ่งหนึ่งที่ชัดเจนที่สุดคือ เรายังไม่เคยหยุดรักเธอเลย ขอโทษสำหรับทุกเรื่องที่เคยทำไม่ดีนะ ตอนนี้เราพร้อมจะเติบโตและดูแลเธอให้ดีกว่าเดิมแล้ว</div>
+
+            <div class="mt-8 pt-4 border-t border-peach-100 text-right font-mali text-warmbrown-600">
+                ด้วยรักและหวังดีเสมอ,<br>
+                <span id="display-sender" class="text-peach-500 font-semibold text-lg">เค้าเอง</span>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE QUESTION SECTION -->
+        <section class="fade-in-up bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-xl shadow-peach-200/40 border border-peach-100 text-center" style="animation-delay: 0.15s;">
+            <span class="inline-block bg-peach-100 text-peach-500 font-mali text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-4">คำถามสำคัญที่สุด</span>
+            <h2 class="font-mali text-2xl sm:text-3xl font-bold text-warmbrown-700 mb-3">
+                กลับมาเป็นแฟนกันอีกครั้งได้ไหม?
+            </h2>
+            <p class="text-warmbrown-500 text-sm sm:text-base mb-8">
+                ไม่ต้องรีบตอบก็ได้นะ แต่เค้าหวังว่าจะได้รับคำตอบที่ดีที่สุดจากเธอ 🥺
+            </p>
+
+            <!-- Buttons Area -->
+            <div class="relative min-h-[120px] sm:min-h-[80px] flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button id="btn-yes" onclick="handleYesClick()" class="z-10 w-full sm:w-auto font-mali bg-gradient-to-r from-peach-400 to-rose-400 hover:from-peach-500 hover:to-rose-500 active:scale-95 text-white font-semibold px-8 py-3.5 rounded-full shadow-lg shadow-peach-300/60 transition-all text-base sm:text-lg">
+                    ได้สิ กลับมาคบกันนะ ❤️
+                </button>
+
+                <button id="btn-think" onmouseenter="evadeButton()" ontouchstart="handleThinkTouch(event)" onclick="handleThinkClick()" class="w-full sm:w-auto font-mali bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium px-7 py-3.5 rounded-full border border-gray-200 shadow-sm text-base">
+                    ขอคิดดูก่อนนะ
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. SONG RECOMMENDATION SECTION -->
+        <section class="fade-in-up bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-xl shadow-peach-200/40 border border-white" style="animation-delay: 0.3s;">
+            <div class="flex items-center gap-2.5 mb-5">
+                <span class="w-9 h-9 rounded-full bg-peach-100 text-peach-500 flex items-center justify-center text-lg">🎵</span>
+                <div>
+                    <h3 class="font-mali text-lg sm:text-xl font-bold text-warmbrown-700">เพลงแทนความรู้สึก</h3>
+                    <p class="text-xs sm:text-sm text-warmbrown-500">เปิดฟังไปพร้อมๆ กันได้นะ</p>
+                </div>
+            </div>
+
+            <!-- Custom Song Highlight (If user added one) -->
+            <div id="custom-song-card" class="hidden mb-5 bg-gradient-to-r from-peach-50 to-rose-50 border border-peach-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="text-2xl shrink-0">💖</span>
+                    <div class="min-w-0">
+                        <p class="font-mali text-sm font-semibold text-peach-500">เพลงพิเศษที่ตั้งใจส่งให้</p>
+                        <p id="custom-song-title" class="text-sm text-warmbrown-700 truncate">คลิกเพื่อเปิดฟังเพลงที่แนบไว้</p>
+                    </div>
+                </div>
+                <a id="custom-song-link" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 font-mali text-xs sm:text-sm bg-peach-400 hover:bg-peach-500 text-white px-4 py-2 rounded-full transition-colors shadow-sm">
+                    เปิดฟัง
+                </a>
+            </div>
+
+            <!-- Recommended Thai Songs -->
+            <div class="space-y-3">
+                <a href="https://www.youtube.com/results?search_query=ขอโอกาส+Second+Chance+Three+Man+Down" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-3.5 rounded-2xl bg-peach-50/70 hover:bg-peach-100/80 border border-peach-100 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-peach-400 group-hover:scale-105 transition-transform">▶</div>
+                        <div>
+                            <p class="font-mali text-sm sm:text-base font-semibold text-warmbrown-700">ขอโอกาส (Second Chance)</p>
+                            <p class="text-xs text-warmbrown-500">Three Man Down</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-mali text-peach-500 hidden sm:inline">ฟังเลย →</span>
+                </a>
+
+                <a href="https://www.youtube.com/results?search_query=กลับมาเป็นเหมือนเดิมได้ไหม+กวาง+AB+Normal" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-3.5 rounded-2xl bg-peach-50/70 hover:bg-peach-100/80 border border-peach-100 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-peach-400 group-hover:scale-105 transition-transform">▶</div>
+                        <div>
+                            <p class="font-mali text-sm sm:text-base font-semibold text-warmbrown-700">กลับมาเป็นเหมือนเดิมได้ไหม</p>
+                            <p class="text-xs text-warmbrown-500">กวาง AB Normal</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-mali text-peach-500 hidden sm:inline">ฟังเลย →</span>
+                </a>
+
+                <a href="https://www.youtube.com/results?search_query=หากเธอไม่รู้+D2B" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-3.5 rounded-2xl bg-peach-50/70 hover:bg-peach-100/80 border border-peach-100 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-peach-400 group-hover:scale-105 transition-transform">▶</div>
+                        <div>
+                            <p class="font-mali text-sm sm:text-base font-semibold text-warmbrown-700">หากเธอไม่รู้</p>
+                            <p class="text-xs text-warmbrown-500">D2B</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-mali text-peach-500 hidden sm:inline">ฟังเลย →</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 5. FOOTER -->
+        <footer class="text-center pt-4 pb-8 space-y-4">
+            <p class="font-mali text-sm text-warmbrown-500">
+                สร้างขึ้นด้วยความตั้งใจ เพื่อขอโอกาสเริ่มต้นใหม่อีกครั้ง 🤍
+            </p>
+            <button onclick="resetExperience()" class="text-xs sm:text-sm font-mali text-peach-500 hover:text-peach-600 underline underline-offset-4 transition-colors">
+                ดูจดหมายใหม่อีกครั้ง
+            </button>
+        </footer>
+    </main>
+
+    <!-- CELEBRATION MODAL (YES) -->
+    <div id="modal-yes" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-warmbrown-700/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-7 sm:p-8 text-center shadow-2xl border border-peach-100 transform transition-all scale-100 fade-in-up">
+            <div class="text-6xl mb-4 animate-bounce">💖</div>
+            <h3 class="font-mali text-2xl font-bold text-warmbrown-700 mb-3">เย้! ดีใจที่สุดเลย</h3>
+            <p class="text-warmbrown-600 text-base leading-relaxed mb-6">
+                ขอบคุณที่ให้โอกาสเราอีกครั้งนะ<br>สัญญาว่าจะดูแลเธอให้ดีที่สุด ❤️
+            </p>
+            <button onclick="closeModal('modal-yes')" class="font-mali w-full bg-peach-400 hover:bg-peach-500 text-white font-semibold py-3 rounded-full shadow-md transition-colors">
+                กอดกันนะ 🤗
+            </button>
+        </div>
+    </div>
+
+    <!-- GENTLE RESPONSE MODAL (THINK) -->
+    <div id="modal-think" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-warmbrown-700/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-7 sm:p-8 text-center shadow-2xl border border-peach-100 fade-in-up">
+            <div class="text-5xl mb-4">🥺</div>
+            <h3 class="font-mali text-xl font-bold text-warmbrown-700 mb-3">รักหมูตัวเล็กเถอะน้า</h3>
+            <p class="text-warmbrown-600 text-base leading-relaxed mb-6">
+                จะไม่ดื้อแล้ว<br>เข้าทุกอย่างแล้วว่าเธอเหนื่อย😅🙏🏻
+            </p>
+            <button onclick="closeModal('modal-think')" class="font-mali w-full bg-peach-100 hover:bg-peach-200 text-warmbrown-700 font-semibold py-3 rounded-full transition-colors">
+                ปิดหน้าต่าง
+            </button>
+        </div>
+    </div>
+
+    <!-- CUSTOMIZE MODAL (EDIT MODE) -->
+    <div id="modal-edit" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-warmbrown-700/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-peach-100 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-mali text-xl font-bold text-warmbrown-700">✏️ แก้ไขข้อความจดหมาย</h3>
+                <button onclick="closeModal('modal-edit')" class="text-gray-400 hover:text-gray-600 text-2xl leading-none">&times;</button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block font-mali text-sm text-warmbrown-600 mb-1">ชื่อเล่นผู้รับ</label>
+                    <input type="text" id="input-recipient" placeholder="เช่น เธอ, ที่รัก, น้องมี่" class="w-full px-4 py-2.5 rounded-xl border border-peach-200 focus:outline-none focus:ring-2 focus:ring-peach-300 text-warmbrown-700 text-sm">
+                </div>
+                <div>
+                    <label class="block font-mali text-sm text-warmbrown-600 mb-1">ชื่อเล่นผู้ส่ง</label>
+                    <input type="text" id="input-sender" placeholder="เช่น เค้าเอง, พี่ต้อม" class="w-full px-4 py-2.5 rounded-xl border border-peach-200 focus:outline-none focus:ring-2 focus:ring-peach-300 text-warmbrown-700 text-sm">
+                </div>
+                <div>
+                    <label class="block font-mali text-sm text-warmbrown-600 mb-1">เนื้อความ Love Note</label>
+                    <textarea id="input-note" rows="5" class="w-full px-4 py-2.5 rounded-xl border border-peach-200 focus:outline-none focus:ring-2 focus:ring-peach-300 text-warmbrown-700 text-sm leading-relaxed"></textarea>
+                </div>
+                <div>
+                    <label class="block font-mali text-sm text-warmbrown-600 mb-1">ลิงก์เพลงส่วนตัว (YouTube / Spotify)</label>
+                    <input type="url" id="input-song" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl border border-peach-200 focus:outline-none focus:ring-2 focus:ring-peach-300 text-warmbrown-700 text-sm">
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3">
+                <button onclick="saveCustomization()" class="flex-1 font-mali bg-peach-400 hover:bg-peach-500 text-white font-semibold py-3 rounded-full shadow-md transition-colors">
+                    บันทึกข้อความ
+                </button>
+                <button onclick="resetToDefault()" class="font-mali px-4 py-3 text-sm text-warmbrown-500 hover:text-warmbrown-700 bg-peach-50 rounded-full transition-colors">
+                    คืนค่าเดิม
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default Data
+        const DEFAULT_DATA = {
+            recipient: 'เธอ',
+            sender: 'เค้าเอง',
+            note: 'ช่วงเวลาที่ผ่านมาทำให้เราได้ทบทวนอะไรหลายๆ อย่าง และสิ่งหนึ่งที่ชัดเจนที่สุดคือ เรายังไม่เคยหยุดรักเธอเลย ขอโทษสำหรับทุกเรื่องที่เคยทำไม่ดีนะ ตอนนี้เราพร้อมจะเติบโตและดูแลเธอให้ดีกว่าเดิมแล้ว',
+            songUrl: ''
+        };
+
+        const STORAGE_KEY = 'lovenote_reconcile_data_v1';
+        let currentData = { ...DEFAULT_DATA };
+        let evadeCount = 0;
+
+        // Initialize Floating Hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-bg');
+            const symbols = ['❤', '💕', '💖', '🌸', '💗'];
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 14 + 14) + 'px';
+                heart.style.animationDuration = (Math.random() * 8 + 10) + 's';
+                heart.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Load Data from localStorage
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    currentData = { ...DEFAULT_DATA, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.warn('Could not load saved data:', e);
+            }
+            applyDataToUI();
+        }
+
+        // Apply Data to DOM
+        function applyDataToUI() {
+            document.getElementById('cover-recipient').innerText = currentData.recipient || 'เธอ';
+            document.getElementById('display-recipient').innerText = currentData.recipient || 'เธอ';
+            document.getElementById('display-sender').innerText = currentData.sender || 'เค้าเอง';
+            document.getElementById('display-note').innerText = currentData.note || DEFAULT_DATA.note;
+
+            const customSongCard = document.getElementById('custom-song-card');
+            const customSongLink = document.getElementById('custom-song-link');
+            if (currentData.songUrl && currentData.songUrl.trim() !== '') {
+                let url = currentData.songUrl.trim();
+                if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                    url = 'https://' + url;
+                }
+                customSongLink.href = url;
+                customSongCard.classList.remove('hidden');
+            } else {
+                customSongCard.classList.add('hidden');
+            }
+        }
+
+        // Open Envelope Animation
+        function openEnvelope() {
+            const box = document.getElementById('envelope-box');
+            box.classList.add('envelope-open');
+
+            setTimeout(() => {
+                document.getElementById('cover-screen').classList.add('hidden');
+                const main = document.getElementById('main-content');
+                main.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 650);
+        }
+
+        // Reset Experience
+        function resetExperience() {
+            evadeCount = 0;
+            const btnThink = document.getElementById('btn-think');
+            btnThink.style.transform = 'translate(0, 0)';
+            btnThink.innerText = 'ขอคิดดูก่อนนะ';
+
+            document.getElementById('main-content').classList.add('hidden');
+            document.getElementById('envelope-box').classList.remove('envelope-open');
+            document.getElementById('cover-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Evasive "Think about it" button logic
+        function evadeButton() {
+            const btn = document.getElementById('btn-think');
+            if (evadeCount < 3) {
+                evadeCount++;
+                const x = (Math.random() - 0.5) * 90;
+                const y = (Math.random() - 0.5) * 40;
+                btn.style.transform = translate(${x}px, ${y}px);
+
+                if (evadeCount === 3) {
+                    btn.innerText = 'ให้โอกาสเค้าอีกทีนะ 🥺';
+                    btn.style.transform = 'translate(0, 0)';
+                }
+            }
+        }
+
+        function handleThinkTouch(e) {
+            if (evadeCount < 3) {
+                e.preventDefault();
+                evadeButton();
+            }
+        }
+
+        function handleThinkClick() {
+            if (evadeCount < 3) {
+                evadeButton();
+            } else {
+                document.getElementById('modal-think').classList.remove('hidden');
+            }
+        }
+
+        // Yes Button & Confetti Celebration
+        function handleYesClick() {
+            document.getElementById('modal-yes').classList.remove('hidden');
+
+            // Launch Confetti bursts
+            if (typeof confetti === 'function') {
+                const colors = ['#FF9475', '#FFB8A1', '#FFD6C9', '#FF6B9D', '#FFFFFF'];
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: colors
+                });
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 50,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: colors
+                    });
+                    confetti({
+                        particleCount: 50,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: colors
+                    });
+                }, 250);
+            }
+        }
+
+        // Modal Controls
+        function openEditModal() {
+            document.getElementById('input-recipient').value = currentData.recipient;
+            document.getElementById('input-sender').value = currentData.sender;
+            document.getElementById('input-note').value = currentData.note;
+            document.getElementById('input-song').value = currentData.songUrl;
+            document.getElementById('modal-edit').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function saveCustomization() {
+            currentData = {
+                recipient: document.getElementById('input-recipient').value.trim() || DEFAULT_DATA.recipient,
+                sender: document.getElementById('input-sender').value.trim() || DEFAULT_DATA.sender,
+                note: document.getElementById('input-note').value.trim() || DEFAULT_DATA.note,
+                songUrl: document.getElementById('input-song').value.trim()
+            };
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData));
+            } catch (e) {
+                console.warn('Could not save data:', e);
+            }
+            applyDataToUI();
+            closeModal('modal-edit');
+        }
+
+        function resetToDefault() {
+            currentData = { ...DEFAULT_DATA };
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            applyDataToUI();
+            closeModal('modal-edit');
+        }
+
+        // Start on load
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingHearts();
+            loadData();
+        });
+    </script>
+</body>
+</html>
